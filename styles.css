@@ -1,0 +1,1560 @@
+/* ------------------------------------------------------------------------- *
+ * Moritz Minoa
+ *
+ * Seit 27.11.2026 in derselben Sprache wie mrtz.space (apps/homepage/styles.css),
+ * Moritz: „können wir die ähnlich professionell vom Look machen wie die anderen?“.
+ * Dieselben Bauteile und Schriften: feine Linien statt Schatten, kleine
+ * Beschriftungen in Monospace, eine Akzentfarbe nur als Tupfer. Am selben Tag
+ * dunkel gemacht („ich mache Techno, das muss zum Stil passen“): dieselben
+ * Tokens mit dunklen Werten, siehe :root. Was eine Musikerseite zusätzlich
+ * braucht, steht unten: Fotos, Timelines, ein Kasten für Booker.
+ * Die erste Fassung vom 07.10.2026 (warmes Dunkel nach BERK) steht in Git (f069020).
+ *
+ * Erst rohe Farben, darauf die semantischen Tokens; im Rest nur die Tokens.
+ * Ändert sich auf mrtz.space ein Bauteil, hier mit; die Farben sind hier eigene.
+ * ------------------------------------------------------------------------- */
+:root {
+    /* Rohe Farben. Seit 27.11.2026 dunkel (Moritz: „die ganze Seite bisschen düsterer, ich mache Techno, das muss zum
+       Stil passen“): Nacht statt Papier, Karten eine Spur heller, Schrift im Papierton von mrtz.space, der Rost als
+       hellere Glut, damit er auf dem Dunkel sichtbar bleibt. Bauteile und Schriften bleiben die von mrtz.space.
+       Kontrast gemessen: Papier auf Nacht 17,2:1, auf den Karten 15,9:1 · zweite Ebene 10,8:1 auf den Karten ·
+       gedämpft 6,0:1 auf den Karten, 5,3:1 auf dem hellsten Grau · Glut 6,0:1 auf den Karten · Knopf 16,4:1. */
+    --color-ink: #141414;
+    --color-paper: #f4f2eb;
+    --color-paper-dim: #d9d5cb;
+    --color-fog: #cdc9bf;
+    --color-smoke: #9a968c;
+    --color-night: #0e0e0e;
+    --color-coal: #181816;
+    --color-ash: #24231f;
+    --color-black: #080808;
+    --color-ember: #e07a52;
+
+    /* Semantik */
+    --bg-app: var(--color-night);
+    --bg-surface: var(--color-coal);
+    --bg-elevated: var(--color-ash);
+    --bg-head: rgba(14, 14, 14, 0.86);
+    --bg-strong: var(--color-paper);
+    --bg-strong-hover: var(--color-paper-dim);
+    --bg-dark: var(--color-black);
+    --bg-hover-on-dark: rgba(244, 242, 235, 0.1);
+    --text-primary: var(--color-paper);
+    --text-secondary: var(--color-fog);
+    --text-muted: var(--color-smoke);
+    --text-on-strong: var(--color-ink);
+    --text-on-dark: var(--color-paper);
+    --text-on-dark-soft: rgba(244, 242, 235, 0.75);
+    --brand: var(--color-ember);
+    --brand-glow: rgba(224, 122, 82, 0.25);
+
+    --border: rgba(244, 242, 235, 0.12);
+    --border-field: rgba(244, 242, 235, 0.38);
+    --border-on-dark: rgba(244, 242, 235, 0.4);
+
+    /* Auf Dunkel trägt ein Schatten nichts; die Kante macht die Linie, der Schatten nur einen Hauch Tiefe */
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-lift: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-pill: 999px;
+
+    /* Nur Systemschriften: Die Seite lädt nichts von Dritten (privacy.html). Die alte Seite lud „Zen Dots“ von Google. */
+    --font-body: 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Iowan Old Style', Charter, 'Palatino Linotype', Georgia, serif;
+    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+    --gutter: clamp(16px, 5vw, 64px);
+    --max: 1160px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: clip;
+
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    /* Seit 27.11.2026 alle Schriften eine Stufe kleiner (Moritz: „ich habe das Gefühl, dass alle Schriften bisschen
+       kleiner können“): Text 16 statt 18 px, Überschriften und Zeilen im selben Maß */
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+    max-width: 100%;
+
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--text-secondary);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+}
+
+h2 {
+    margin-bottom: 28px;
+
+    font-size: clamp(23px, 2.4vw, 30px);
+}
+
+.skip {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 20;
+
+    padding: 8px 14px;
+
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-panel);
+    text-decoration: none;
+}
+
+.skip:focus {
+    top: 16px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+/* Kleine Beschriftungen in Monospace und Versalien, wie auf mrtz.space */
+.eyebrow {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* ---------- Kopf: Leiste bleibt oben, halb durchsichtig ---------- */
+.site-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    padding: 0 var(--gutter);
+
+    background: var(--bg-head);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+/* Sprungziele landen unter der Leiste, nicht hinter ihr */
+[id] {
+    scroll-margin-top: 96px;
+}
+
+.topnav {
+    max-width: var(--max);
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.topnav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+
+    list-style: none;
+}
+
+.topnav a {
+    display: block;
+    padding: 8px 12px;
+
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+
+    transition: background 0.2s;
+}
+
+.topnav a:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+/* Das Monogramm wie das „M“ auf mrtz.space, hier zwei Buchstaben */
+.topnav .brand {
+    width: 42px;
+    height: 42px;
+    flex: none;
+
+    display: grid;
+    place-items: center;
+    padding: 0;
+
+    border: 1px solid var(--border-field);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Vorstellung: Foto und Karte nebeneinander ---------- */
+.hero {
+    padding: 0 var(--gutter) 24px;
+}
+
+.hero-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: clamp(24px, 5vw, 72px);
+    padding-top: clamp(32px, 6vw, 72px);
+}
+
+.portrait {
+    width: clamp(240px, 26vw, 330px);
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.intro {
+    max-width: 660px;
+
+    padding: clamp(24px, 4vw, 48px);
+}
+
+.intro h1 {
+    margin: 10px 0 16px;
+
+    font-size: clamp(32px, 3.8vw, 46px);
+    letter-spacing: -0.01em;
+}
+
+.lead {
+    color: var(--text-secondary);
+    font-size: clamp(16px, 1.4vw, 18px);
+}
+
+/* Seit wann, als kleine Zeile unter dem Satz: Gitarre 2003, DJing 2020, Produktion 2022 */
+.since {
+    margin-top: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    list-style: none;
+}
+
+.since b {
+    color: var(--text-primary);
+    font-weight: 400;
+}
+
+.actions {
+    margin-top: 28px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s var(--ease),
+        box-shadow 0.2s var(--ease),
+        background 0.2s;
+}
+
+/* Auf dem Dunkel ist der Hauptknopf hell, die Schrift dunkel */
+.btn.primary {
+    background: var(--bg-strong);
+    color: var(--text-on-strong);
+    box-shadow: var(--shadow-card);
+}
+
+.btn.primary:hover {
+    background: var(--bg-strong-hover);
+    color: var(--text-on-strong);
+    box-shadow: var(--shadow-panel);
+
+    transform: translateY(-1px);
+}
+
+.btn.ghost {
+    border: 1.5px solid var(--border-field);
+    color: var(--text-primary);
+}
+
+.btn.ghost:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+/* Das Neueste als eine Zeile unter den Knöpfen, statt des Laufbands der alten Seite */
+.latest {
+    margin-top: 22px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* „Next“ und „Latest set“ untereinander: nur die erste Zeile mit Linie darüber */
+.latest + .latest {
+    margin-top: 8px;
+    padding-top: 0;
+
+    border-top: 0;
+}
+
+.latest > span:first-child {
+    margin-right: 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Links im Text: unterstrichen in Rost wie auf mrtz.space */
+/* Nur Links in Absätzen: Die Zeilen der Releases stehen auch in `.text`, sind aber ganze Zeilen und keine Wörter */
+.latest a,
+.text p a {
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--brand);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.latest a:hover,
+.text p a:hover {
+    text-decoration-color: var(--text-secondary);
+}
+
+/* ---------- Abschnitte ---------- */
+.section {
+    max-width: calc(var(--max) + 2 * var(--gutter));
+    margin: 0 auto;
+
+    padding: clamp(56px, 8vw, 104px) var(--gutter) 0;
+}
+
+.section-head {
+    margin-bottom: 28px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.section-head h2,
+.section-head h3 {
+    margin: 0;
+}
+
+/* Text neben einem Foto; `flip` stellt das Foto nach rechts. Der Text bekommt die breitere Spalte, das Foto die
+   schmalere, auf beiden Seiten gleich: Sonst stand ein Foto 750 px hoch neben vier Absätzen. */
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 72px);
+}
+
+.split.flip {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+.split.flip > .photo {
+    order: 2;
+}
+
+.text h2 {
+    margin-top: 8px;
+}
+
+.text p {
+    color: var(--text-secondary);
+}
+
+.text p + p {
+    margin-top: 14px;
+}
+
+/* Der erste Satz eines Abschnitts in der Buchschrift, wie der Satz der Vision auf mrtz.space */
+.text .big {
+    margin-bottom: 18px;
+
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: clamp(19px, 1.9vw, 24px);
+    font-style: italic;
+    line-height: 1.3;
+}
+
+.photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* Mehrere Fotos in einem Rahmen, die langsam ineinander blenden (DJing, main.js); ohne Skript steht das erste */
+.photo.fade {
+    position: relative;
+}
+
+.photo.fade img {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+
+    transition: opacity 1.2s var(--ease);
+}
+
+.photo.fade img.is-on {
+    opacity: 1;
+}
+
+/* Ein Foto im Querformat (die Gruppe von Koraĵo): nicht hochkant beschneiden, sonst fehlen die Leute am Rand */
+.photo.landscape {
+    aspect-ratio: 16 / 10;
+}
+
+/* ---------- Liste der kommenden Gigs: je Eintrag eine Zeile ---------- */
+.timeline {
+    list-style: none;
+}
+
+.timeline > li + li {
+    border-top: 1px solid var(--border);
+}
+
+/* Vorn das Datum, in der Mitte Ort und Zusatz, rechts „Listen ↗“. Mit Aufnahme ist die ganze Zeile der Link. */
+.tl-row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 20px;
+    padding: 14px 22px;
+
+    text-decoration: none;
+
+    transition: background 0.2s;
+}
+
+a.tl-row:hover {
+    background: var(--bg-app);
+}
+
+.tl-date {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tl-body b {
+    display: block;
+
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.tl-body small {
+    display: block;
+
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* „Next“ am nächsten Gig: der einzige farbige Punkt in der Liste, wie „Online“ auf mrtz.space */
+.tl-badge {
+    margin-left: 6px;
+    vertical-align: 3px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tl-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--brand);
+}
+
+.listen {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--brand);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+
+    white-space: nowrap;
+}
+
+.noscript {
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+}
+
+/* ---------- Gitarre und Stimme: zwei Karten mit Foto oben ---------- */
+.pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+}
+
+.pair article {
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.pair .cover {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.pair .cover img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* Liegt das Motiv unten im Bild (Gitarre im Garten), zeigt der Ausschnitt den unteren Teil */
+.pair .cover img.focus-low {
+    object-position: center 78%;
+}
+
+.pair .body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 24px 26px;
+}
+
+.pair h3 {
+    font-size: 24px;
+}
+
+.pair p {
+    color: var(--text-secondary);
+}
+
+/* ---------- Gigs: oben Upcoming, darunter die Timeline über die ganze Breite, unten die Orte ---------- */
+/* Der Fotostreifen ist seit 27.11.2026 weg (Moritz: „weniger Bilder, wirkt ein bisschen zu egomanisch“) */
+/* `minmax(0, 1fr)`: Sonst wird die Spalte so breit wie das Band darin (3000 px und mehr), und statt des Bands
+   rollte die ganze Seite seitlich */
+.gig-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 32px);
+}
+
+.venues {
+    margin-top: clamp(20px, 3vw, 32px);
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+}
+
+.upcoming {
+    overflow: hidden;
+}
+
+.upcoming > .eyebrow {
+    padding: 20px 22px 12px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.upcoming .empty {
+    padding: 16px 22px 20px;
+
+    color: var(--text-secondary);
+}
+
+.upcoming .empty a {
+    font-weight: 600;
+    text-decoration-color: var(--brand);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+/* ---------- Die Timeline: je Jahr eine Linie, darauf die Gigs (nach Moritz' Vorlage vom 27.11.2026) ---------- */
+.tl-card {
+    padding: 20px clamp(16px, 2.5vw, 28px) 8px;
+}
+
+.tl-head {
+    margin-bottom: 8px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+}
+
+/* Die Legende ist der Filter: je Eintrag ein Knopf mit seinem Punkt; der gewählte bekommt einen hellen Rand */
+.tl-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tl-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 10px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 13px;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+
+    cursor: pointer;
+}
+
+.tl-filter:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+.tl-filter[aria-pressed='true'] {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+/* Gefiltert: die Einträge ohne Treffer sind weg, die Monate schmal und nur mit dem Jahr */
+.tl-event[hidden] {
+    display: none;
+}
+
+.tl-track.is-compact .tl-months li:not(.is-year) {
+    visibility: hidden;
+}
+
+/* Ein Release: die Raute statt des Punkts */
+.is-release > .tl-dot {
+    border-radius: 2px;
+}
+
+.tl-event.is-release > .tl-dot {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.tl-event.is-release:is(:hover, :focus-within) > .tl-dot {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.4);
+}
+
+/* Name als Link zu einer Seite zum Gig (etwa ein Podcast) */
+.tl-link {
+    text-decoration: underline;
+    text-decoration-color: var(--brand);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* Das Band: seitlich zu scrollen, an den Rändern weich ausgeblendet, damit man sieht, dass es weitergeht */
+.tl-band {
+    margin: 0 calc(-1 * clamp(16px, 2.5vw, 28px));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    padding: 4px clamp(16px, 2.5vw, 28px) 12px;
+
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    scrollbar-color: var(--border-field) transparent;
+    scrollbar-width: thin;
+}
+
+.tl-band:focus-visible {
+    outline-offset: -3px;
+}
+
+/* Mit der Maus ziehen (main.js): die Hand zeigt, dass es geht; beim Ziehen kein Markieren von Text */
+@media (hover: hover) {
+    .tl-band {
+        cursor: grab;
+    }
+}
+
+.tl-band.is-dragging {
+    cursor: grabbing;
+
+    user-select: none;
+}
+
+/* Pfeile und „Today“ oben rechts, im Stil der Pillen von mrtz.space */
+.tl-nav {
+    display: flex;
+    gap: 6px;
+}
+
+.tl-btn {
+    min-width: 36px;
+    height: 32px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border-field);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 14px;
+
+    transition: background 0.2s;
+
+    cursor: pointer;
+}
+
+.tl-btn:hover:not(:disabled) {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+.tl-btn:disabled {
+    opacity: 0.35;
+
+    cursor: default;
+}
+
+.tl-hint {
+    margin: 2px 0 10px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+/* Die Punkte: grau ein Gig, Glut mit Aufnahme, ein Ring was noch kommt, der nächste größer. Auch in der Legende. */
+.tl-dot {
+    width: 10px;
+    height: 10px;
+    flex: none;
+
+    border: 2px solid var(--bg-surface);
+    border-radius: 50%;
+    background: var(--text-muted);
+    box-shadow: 0 0 0 1px var(--text-muted);
+}
+
+.tl-dot.is-set,
+.is-set > .tl-dot {
+    background: var(--brand);
+    box-shadow: 0 0 0 1px var(--brand);
+}
+
+.tl-dot.is-upcoming,
+.is-upcoming > .tl-dot {
+    background: var(--bg-surface);
+    box-shadow: 0 0 0 2px var(--text-primary);
+}
+
+.is-next > .tl-dot {
+    width: 14px;
+    height: 14px;
+
+    box-shadow:
+        0 0 0 2px var(--text-primary),
+        0 0 0 6px var(--brand-glow);
+}
+
+.tl-label {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.tl-when {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.tl-venue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 15px;
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+.is-next .tl-when {
+    color: var(--brand);
+}
+
+/* Das SoundCloud-Zeichen am Namen: ein eigener Link, groß genug zum Treffen */
+.tl-sc {
+    width: 24px;
+    height: 24px;
+    margin: -4px 0;
+
+    display: inline-grid;
+    place-items: center;
+
+    border-radius: var(--radius-sm);
+    color: var(--brand);
+
+    transition: background 0.2s;
+}
+
+.tl-sc:hover {
+    background: var(--bg-elevated);
+}
+
+.tl-sc svg {
+    width: 20px;
+    height: 20px;
+
+    fill: currentColor;
+}
+
+/* Auf dem Band: die Linie waagerecht über alle Jahre; main.js setzt Breite, Lage und Bahnen in Pixeln */
+.tl-track {
+    position: relative;
+    min-height: 120px;
+}
+
+.tl-axis {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--axis-y, 60px);
+    height: 2px;
+    margin-top: -1px;
+
+    background: var(--border-field);
+}
+
+/* Die Monate in einem schmalen Streifen unter der Linie; im Januar das Jahr, mit einer feinen Linie über die Höhe */
+.tl-months {
+    position: absolute;
+    inset: 0;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    list-style: none;
+    pointer-events: none;
+}
+
+/* Jede Monatsspalte geht über die ganze Höhe, der Name steht auf Höhe der Linie; so reicht die Jahreslinie genau
+   von oben bis unten */
+.tl-months li {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--month, 96px);
+
+    padding-top: calc(var(--axis-y, 60px) + 6px);
+    text-align: center;
+}
+
+.tl-months li.is-year {
+    border-left: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+}
+
+.tl-today {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+
+    border-left: 1px dashed var(--border-field);
+}
+
+.tl-today span {
+    position: absolute;
+    bottom: 0;
+    left: 4px;
+
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.tl-events {
+    list-style: none;
+}
+
+.tl-event {
+    position: absolute;
+    top: var(--axis-y, 60px);
+    width: 0;
+    height: 0;
+}
+
+.tl-event > .tl-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+
+    transform: translate(-50%, -50%);
+}
+
+/* Der Strich vom Punkt zum Namen */
+.tl-stem {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: var(--stem, 18px);
+
+    background: var(--border-field);
+}
+
+.up > .tl-stem {
+    bottom: 0;
+}
+
+.down > .tl-stem {
+    top: 0;
+}
+
+/* Der Name liegt über den Strichen und trägt den Grund der Karte: Wo in dichten Monaten ein fremder Strich durch einen
+   Namen ginge, verschwindet er dahinter */
+.tl-event > .tl-label {
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    padding: 1px 4px 1px 8px;
+
+    background: var(--bg-surface);
+}
+
+.up > .tl-label {
+    bottom: var(--stem, 18px);
+}
+
+.down > .tl-label {
+    top: var(--stem, 18px);
+}
+
+/*
+ * Beim Zeigen (oder mit der Tastatur auf dem SoundCloud-Zeichen): Der Gig leuchtet, der Punkt wird größer, Strich und
+ * Fähnchen in Glut, das ganze Datum steht auf der Linie; die übrigen treten zurück (27.11.2026, Moritz: „wenn ich über
+ * einen Gig hovere, soll hervorgehoben werden, wo auf der Timeline er war, mit Datum“)
+ */
+.tl-event > .tl-dot,
+.tl-event > .tl-stem,
+.tl-event > .tl-label {
+    transition:
+        transform 0.2s var(--ease),
+        box-shadow 0.2s var(--ease),
+        background 0.2s,
+        opacity 0.2s;
+}
+
+.tl-event {
+    transition: opacity 0.2s;
+}
+
+.tl-track:has(.tl-event:hover) .tl-event:not(:hover) {
+    opacity: 0.4;
+}
+
+.tl-event:is(:hover, :focus-within) > .tl-dot {
+    z-index: 5;
+
+    box-shadow:
+        0 0 0 2px var(--brand),
+        0 0 0 7px var(--brand-glow);
+
+    transform: translate(-50%, -50%) scale(1.4);
+}
+
+.tl-event:is(:hover, :focus-within) > .tl-stem {
+    background: var(--brand);
+}
+
+.tl-event:is(:hover, :focus-within) > .tl-label {
+    z-index: 4;
+
+    background: var(--bg-elevated);
+}
+
+/* Das Fähnchen mit dem ganzen Datum, unter dem Punkt im Streifen der Monate; sonst unsichtbar */
+.tl-flag {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    z-index: 5;
+
+    padding: 2px 8px;
+
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    color: var(--text-on-strong);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    opacity: 0;
+
+    transform: translateX(-50%);
+    transition: opacity 0.15s;
+
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.tl-event:is(:hover, :focus-within) > .tl-flag {
+    opacity: 1;
+}
+
+/* Am rechten Ende steht der Name links vom Strich */
+.flip > .tl-label {
+    left: auto;
+    right: 0;
+    padding-left: 4px;
+    padding-right: 8px;
+
+    align-items: flex-end;
+    text-align: right;
+}
+
+/* ---------- Koraĵo unter Community: das Zeichen mit Name und Adresse ---------- */
+.collective {
+    margin-top: 22px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px 10px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    text-decoration: none;
+
+    transition: background 0.2s;
+}
+
+.collective:hover {
+    background: var(--bg-elevated);
+}
+
+.collective img {
+    width: 36px;
+    height: auto;
+}
+
+.collective > span {
+    display: flex;
+    flex-direction: column;
+
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.collective small {
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+}
+
+.path {
+    padding: 24px 28px 12px;
+}
+
+.path ul {
+    margin-top: 12px;
+
+    list-style: none;
+}
+
+.path li {
+    padding: 12px 0;
+
+    border-top: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.path small {
+    margin-top: 2px;
+
+    display: block;
+
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ---------- Bookings: dunkler Abschluss wie Kontakt auf mrtz.space ---------- */
+/* Auf der dunklen Seite noch eine Stufe dunkler, mit einer Linie darüber als Kante */
+.contact {
+    margin-top: clamp(56px, 8vw, 104px);
+
+    padding: clamp(56px, 8vw, 96px) var(--gutter) 32px;
+
+    border-top: 1px solid var(--border);
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+}
+
+.contact-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 440px);
+    align-items: start;
+    gap: 40px 64px;
+}
+
+.contact h2 {
+    margin-bottom: 12px;
+
+    font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.contact p {
+    max-width: 52ch;
+}
+
+.contact .mail {
+    margin-top: 14px;
+
+    display: inline-block;
+
+    font-size: clamp(16px, 1.5vw, 19px);
+    text-decoration-color: var(--brand);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+}
+
+.contact :focus-visible {
+    outline-color: var(--text-on-dark);
+}
+
+/* Der Knopf zum Tech Rider auf dem Dunkel: Linie und Schrift im Papier */
+.contact .btn.ghost {
+    border-color: var(--border-on-dark);
+    color: var(--text-on-dark);
+}
+
+.contact .btn.ghost:hover {
+    background: var(--bg-hover-on-dark);
+    color: var(--text-on-dark);
+}
+
+.social {
+    margin-top: 22px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    list-style: none;
+}
+
+.social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+
+    border: 1px solid var(--border-on-dark);
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    text-decoration: none;
+
+    transition: background 0.2s;
+}
+
+.social a:hover {
+    background: var(--bg-hover-on-dark);
+    color: var(--text-on-dark);
+}
+
+.social svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* „RA“ als Schriftzeichen, es gibt kein freies Symbol dafür */
+.social .ra {
+    width: 20px;
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+
+/* Für Booker: weiße Karte auf dem Dunkel wie „Now“ auf mrtz.space */
+.booker {
+    padding: 28px;
+
+    color: var(--text-primary);
+}
+
+.booker dl {
+    margin-top: 12px;
+
+    display: grid;
+}
+
+.booker div {
+    padding: 12px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.booker dt {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.booker dd {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.booker a {
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-decoration-color: var(--brand);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.contact .small-print {
+    max-width: none;
+    grid-column: 1 / -1;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+    color: var(--text-on-dark-soft);
+    font-size: 13px;
+}
+
+.small-print a {
+    text-underline-offset: 3px;
+}
+
+/* ---------- Imprint und Privacy: eine ruhige Textspalte ---------- */
+.legal {
+    max-width: calc(720px + 2 * var(--gutter));
+    margin: 0 auto;
+
+    padding: 32px var(--gutter) 72px;
+}
+
+.legal .back {
+    margin-bottom: 32px;
+
+    display: inline-block;
+
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-decoration-color: var(--brand);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.legal h1 {
+    margin-bottom: 8px;
+
+    font-size: clamp(28px, 3.4vw, 38px);
+}
+
+.legal h2 {
+    margin: 36px 0 10px;
+
+    font-size: clamp(19px, 1.9vw, 22px);
+}
+
+.legal p,
+.legal li {
+    color: var(--text-secondary);
+}
+
+.legal p + p {
+    margin-top: 10px;
+}
+
+.legal ul {
+    display: grid;
+    gap: 8px;
+    padding-left: 22px;
+}
+
+.legal .updated {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.legal a {
+    text-underline-offset: 3px;
+}
+
+/* ---------- Einblenden beim Scrollen (nur mit JavaScript, siehe main.js) ---------- */
+.js .reveal {
+    opacity: 0;
+
+    transform: translateY(14px);
+    transition:
+        opacity 0.6s var(--ease),
+        transform 0.6s var(--ease);
+}
+
+.js .reveal.is-in {
+    opacity: 1;
+
+    transform: none;
+}
+
+/* ---------- Breiten ---------- */
+@media (max-width: 760px) {
+    .hero-inner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    /* `.split.flip` mit doppelter Klasse: Es wiegt oben mehr als `.split` und blieb sonst schmal zweispaltig */
+    .split,
+    .split.flip,
+    .pair,
+    .venues,
+    .contact-inner {
+        grid-template-columns: 1fr;
+    }
+
+    /* Schmal steht der Text immer vor seinem Foto */
+    .split > .photo,
+    .split.flip > .photo {
+        order: 2;
+    }
+
+    .split .photo {
+        aspect-ratio: 4 / 3;
+    }
+
+    /* Eine Zeile je Eintrag: oben das Datum, darunter Ort und „Listen ↗“ nebeneinander */
+    .tl-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 12px 18px;
+    }
+
+    .tl-date {
+        grid-column: 1 / -1;
+    }
+
+    .upcoming > .eyebrow {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        font-size: 15px;
+    }
+
+    /* Die Leiste klebt oben, also nur eine Zeile: die Abschnitte seitlich wischbar statt umgebrochen */
+    .topnav {
+        padding: 10px 0;
+    }
+
+    .topnav ul {
+        min-width: 0;
+
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .topnav ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    .topnav li {
+        flex: none;
+    }
+
+    .topnav a {
+        padding: 6px 8px;
+    }
+
+    .topnav .brand {
+        width: 36px;
+        height: 36px;
+
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+
+        transform: none;
+    }
+}
