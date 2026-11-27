@@ -10,10 +10,10 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <!-- ?v= bei jeder Änderung an styles.css, timeline.js oder main.js hochzählen, auch in imprint.html und privacy.html:
          Das HTML holt der Browser neu, CSS und JS darf er behalten (dieselbe Regel wie auf mrtz.space). -->
-    <link rel="stylesheet" href="styles.css?v=2026-11-27l">
+    <link rel="stylesheet" href="styles.css?v=2026-11-27m">
     <!-- Gigs, Sets und Releases stehen in timeline.js; main.js baut daraus die Liste, die Timeline und „Next“ -->
     <script src="timeline.js?v=2026-11-27k" defer></script>
-    <script src="main.js?v=2026-11-27k" defer></script>
+    <script src="main.js?v=2026-11-27m" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -96,7 +96,7 @@
                 <p class="big">Producing has completely caught me.</p>
                 <p>Every track is a step toward my own sound. Right now, that’s progressive techno.</p>
                 <!-- Die Liste der Releases ist seit 27.11.2026 weg (Moritz: „ja, Releases bei Production raus“): Sie stehen
-                     als Rauten in der Timeline unter Gigs, Filter „On SoundCloud“. Wie bei DJing eine Zeile dorthin. -->
+                     als Rauten in der Timeline unter Gigs, in eigener Farbe, Filter „Tracks“ (seit 27.11. abends; vorher „On SoundCloud“). Wie bei DJing eine Zeile dorthin. -->
                 <p class="latest"><span>Releases</span><a href="#gigs">In the timeline below <span aria-hidden="true">↓</span></a> · <a href="https://soundcloud.com/moritzminoa/sets/own-productions-moritzminoa" rel="noopener">Own productions on SoundCloud <span aria-hidden="true">↗</span></a></p>
             </div>
         </section>
@@ -123,8 +123,12 @@
                              ich, dass sich die Timeline darauf filtert und ich alle sehe … ist ja auch Release von Track“).
                              Ein Klick zeigt nur diese, noch einer wieder alle. -->
                         <div class="tl-legend" role="group" aria-label="Show only">
-                            <!-- Ohne „Gigs“ (Moritz, 27.11.2026: „das Gig kann raus“): Alles zeigt das Band ohne Filter -->
-                            <button type="button" class="tl-filter" data-filter="soundcloud" aria-pressed="false"><span class="tl-dot is-set" aria-hidden="true"></span>On SoundCloud</button>
+                            <!-- Ohne „Gigs“ (Moritz, 27.11.2026: „das Gig kann raus“): Alles zeigt das Band ohne Filter.
+                                 Sets und Tracks je in ihrer Farbe (27.11.2026 abends, Moritz: „Sets und Tracks in anderer
+                                 Farbe darstellen und in Legende anzeigen“), vorher zusammen „On SoundCloud“. Mehrere Knöpfe
+                                 zugleich gehen. -->
+                            <button type="button" class="tl-filter" data-filter="set" aria-pressed="false"><span class="tl-dot is-set" aria-hidden="true"></span>Sets</button>
+                            <button type="button" class="tl-filter" data-filter="track" aria-pressed="false"><span class="tl-dot is-track" aria-hidden="true"></span>Tracks</button>
                             <button type="button" class="tl-filter" data-filter="upcoming" aria-pressed="false"><span class="tl-dot is-upcoming" aria-hidden="true"></span>Upcoming</button>
                         </div>
                         <!-- Zum Reisen durch die Zeit (27.11.2026, Moritz: „ein bisschen interaktiv“); main.js schaltet sie -->

@@ -29,6 +29,8 @@
     --color-ash: #24231f;
     --color-black: #080808;
     --color-ember: #e07a52;
+    /* Die Farbe der Tracks (27.11.2026): kühl gegen die Glut der Sets, auf der Karte 8,8:1 */
+    --color-tide: #8fc1b5;
 
     /* Semantik */
     --bg-app: var(--color-night);
@@ -47,6 +49,8 @@
     --text-on-dark-soft: rgba(244, 242, 235, 0.75);
     --brand: var(--color-ember);
     --brand-glow: rgba(224, 122, 82, 0.25);
+    --track: var(--color-tide);
+    --track-glow: rgba(143, 193, 181, 0.25);
 
     --border: rgba(244, 242, 235, 0.12);
     --border-field: rgba(244, 242, 235, 0.38);
@@ -754,9 +758,16 @@ a.tl-row:hover {
     visibility: hidden;
 }
 
-/* Ein Release: die Raute statt des Punkts */
+/* Ein Track (Release): die Raute statt des Punkts, in seiner eigenen Farbe (27.11.2026), auch in der Legende */
+.tl-dot.is-track,
 .is-release > .tl-dot {
     border-radius: 2px;
+    background: var(--track);
+    box-shadow: 0 0 0 1px var(--track);
+}
+
+.tl-dot.is-track {
+    transform: rotate(45deg);
 }
 
 .tl-event.is-release > .tl-dot {
@@ -764,7 +775,20 @@ a.tl-row:hover {
 }
 
 .tl-event.is-release:is(:hover, :focus-within) > .tl-dot {
+    box-shadow:
+        0 0 0 2px var(--track),
+        0 0 0 7px var(--track-glow);
+
     transform: translate(-50%, -50%) rotate(45deg) scale(1.4);
+}
+
+.tl-event.is-release:is(:hover, :focus-within) > .tl-stem {
+    background: var(--track);
+}
+
+/* Das SoundCloud-Zeichen am Namen eines Tracks in seiner Farbe */
+.is-release .tl-sc {
+    color: var(--track);
 }
 
 /* Name als Link zu einer Seite zum Gig (etwa ein Podcast) */

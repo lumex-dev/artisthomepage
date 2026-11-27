@@ -163,20 +163,24 @@ const monthsFromStart = (date, dayKnown) => {
 function timelineEvent(gig, isNext) {
     const future = parseDate(gig.date) >= today;
     const li = el('li', 'tl-event');
-    if (gig.set) li.classList.add('is-set');
+    // Sets und Tracks je in ihrer Farbe (27.11.2026, Moritz: „können wir Sets und Tracks in anderer Farbe darstellen und
+    // in Legende anzeigen?“): ein Set ist ein Gig mit Aufnahme, ein Track ein Release
+    if (gig.set && !gig.release) li.classList.add('is-set');
     if (gig.release) li.classList.add('is-release');
     if (future && !gig.release) li.classList.add('is-upcoming');
     if (isNext) li.classList.add('is-next');
     li.dataset.months = String(monthsFromStart(parseDate(gig.date), hasDay(gig.date)));
-    // Wofür der Filter oben ihn zeigt: auf SoundCloud (Set oder Release), Gig, kommend
-    if (gig.set) li.dataset.soundcloud = '';
+    // Wofür die Knöpfe der Legende ihn zeigen: Set, Track, kommend
+    if (gig.set && !gig.release) li.dataset.set = '';
+    if (gig.release) li.dataset.track = '';
     if (!gig.release) li.dataset.gig = '';
     if (future && !gig.release) li.dataset.upcoming = '';
 
     li.append(el('span', 'tl-dot'), el('span', 'tl-stem'));
     const label = el('span', 'tl-label');
     const when = el('span', 'tl-when', whenShort(gig));
-    if (gig.release) when.append(' · Release');
+    // „Track“ wie in der Legende (vorher „Release“)
+    if (gig.release) when.append(' · Track');
     if (gig.city) when.append(` · ${gig.city}`);
     if (isNext) when.append(' · Next');
     // Mit einer Seite zum Gig (etwa ein Podcast) ist der Name der Link dorthin
@@ -232,11 +236,12 @@ function buildBand() {
  * Mit Filter und wenigen Einträgen passt das ganze Band in die Breite, damit man alle auf einmal sieht (Moritz: „… und
  * ich alle sehe“). Bei vielen (alle Gigs) bleibt der Monat breit, sonst stapelten sich die Namen in zehn Bahnen.
  */
-let activeFilter = null;
+// Die gewählten Knöpfe der Legende, mehrere zugleich (27.11.2026: Sets und Tracks zusammen sind alles auf SoundCloud)
+const activeFilters = new Set();
 const FIT_MAX = 24;
 const visibleEvents = (track) => [...track.querySelectorAll('.tl-event:not([hidden])')];
 function currentMonthWidth(track) {
-    if (activeFilter && visibleEvents(track).length <= FIT_MAX) {
+    if (activeFilters.size > 0 && visibleEvents(track).length <= FIT_MAX) {
         return Math.max(22, Math.floor((band.clientWidth - 56) / monthCount));
     }
     return monthWidth();
@@ -371,17 +376,19 @@ const track = buildBand();
 showToday(track);
 
 /*
- * Die Legende als Filter (27.11.2026): „On SoundCloud“ zeigt nur Sets und Releases, „Gigs“ nur Gigs, „Upcoming“ nur
- * Kommendes. Noch ein Klick auf denselben zeigt wieder alle und springt zum Heute.
+ * Die Legende als Filter (27.11.2026): „Sets“, „Tracks“ und „Upcoming“ (bis zum Abend ein Knopf „On SoundCloud“ für
+ * Sets und Releases zusammen). Jeder Knopf schaltet sich an und aus, mehrere zugleich zeigen alles, was zu einem passt;
+ * keiner gewählt zeigt alle und springt zum Heute.
  */
 const filterButtons = [...document.querySelectorAll('.tl-filter')];
-function applyFilter(filter) {
+function applyFilters() {
     if (!track) return;
-    activeFilter = filter;
-    for (const button of filterButtons) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-    for (const li of track.querySelectorAll('.tl-event')) li.hidden = Boolean(filter) && !(filter in li.dataset);
-    track.classList.toggle('is-filtered', Boolean(filter));
-    if (!filter) {
+    for (const button of filterButtons) button.setAttribute('aria-pressed', String(activeFilters.has(button.dataset.filter)));
+    for (const li of track.querySelectorAll('.tl-event')) {
+        li.hidden = activeFilters.size > 0 && ![...activeFilters].some((filter) => filter in li.dataset);
+    }
+    track.classList.toggle('is-filtered', activeFilters.size > 0);
+    if (activeFilters.size === 0) {
         showToday(track);
         return;
     }
@@ -392,12 +399,17 @@ function applyFilter(filter) {
     updateNav();
 }
 for (const button of filterButtons) {
-    button.addEventListener('click', () => applyFilter(activeFilter === button.dataset.filter ? null : button.dataset.filter));
+    button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        if (activeFilters.has(filter)) activeFilters.delete(filter);
+        else activeFilters.add(filter);
+        applyFilters();
+    });
 }
 
 // Neu legen, sobald die Schrift geladen ist (sie ändert die Breite der Namen) und wenn ein Monat breiter oder
 // schmaler wird (Handy gegen Mac); ein Filter bleibt dabei stehen
-const relayout = () => (activeFilter ? applyFilter(activeFilter) : showToday(track));
+const relayout = () => (activeFilters.size > 0 ? applyFilters() : showToday(track));
 document.fonts?.ready.then(relayout);
 matchMedia('(min-width: 761px)').addEventListener?.('change', relayout);
 
