@@ -433,6 +433,53 @@ if (heroLines && (upcoming.length || sets.length)) {
         heroLines.append(line('Next', `${whenUpcoming(next)} · ${[next.venue, next.city].filter(Boolean).join(', ')}`, '#gigs', false));
     }
     if (sets[0]) heroLines.append(line('Latest set', sets[0].venue, sets[0].set, true));
+    if (sets[0]) heroLines.append(playerFor(sets[0]));
+}
+
+/*
+ * ---------- Der Player zum neuesten Set ----------
+ * 30.11.2026, Moritz zu Q1 auf „SoundCloud Plays steigern“: „ja a, bau den Player ein“. Plays aus einem eingebetteten
+ * Player zählen auf SoundCloud mit. Erst ein Klick lädt ihn: Bis dahin steht nur ein Knopf da, und die Seite lädt
+ * nichts von Dritten (Privacy, Abschnitt 4). Der Player braucht den vollen Link (soundcloud.com/…); ein Kurzlink
+ * (on.soundcloud.com/…) bekommt keinen, dann bleibt nur die Zeile „Latest set“ darüber.
+ */
+function playerFor(gig) {
+    const box = el('div', 'sc-player');
+    if (!gig.set.startsWith('https://soundcloud.com/')) return box;
+
+    const button = el('button', 'sc-play');
+    button.type = 'button';
+    const icon = el('span', 'sc-icon', '▶');
+    icon.setAttribute('aria-hidden', 'true');
+    // Der Name steht schon in der Zeile darüber („Latest set“); so bleibt der Knopf auch bei 320 px in einer Zeile
+    button.append(icon, el('span', null, 'Play the set here'));
+    button.setAttribute('aria-label', `Play the set from ${gig.venue} here`);
+
+    const note = el('p', 'sc-note', 'Loads the SoundCloud player. ');
+    const privacy = el('a', null, 'Privacy');
+    privacy.href = 'privacy.html#soundcloud';
+    note.append(privacy);
+
+    button.addEventListener('click', () => {
+        const params = new URLSearchParams({
+            url: gig.set,
+            color: '#e07a52',
+            auto_play: 'true',
+            hide_related: 'true',
+            show_comments: 'false',
+            show_reposts: 'false',
+            show_teaser: 'false',
+            visual: 'true',
+        });
+        const frame = el('iframe', 'sc-frame');
+        frame.src = `https://w.soundcloud.com/player/?${params}`;
+        frame.title = `SoundCloud player: ${gig.venue}`;
+        frame.allow = 'autoplay';
+        box.replaceChildren(frame);
+    });
+
+    box.append(button, note);
+    return box;
 }
 
 /*

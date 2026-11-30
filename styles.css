@@ -409,6 +409,67 @@ h2 {
     text-decoration-color: var(--text-secondary);
 }
 
+/* Der Player zum neuesten Set (30.11.2026, Moritz: „ja a, bau den Player ein“): Bis zum Klick nur ein Knopf, die Seite
+   lädt nichts von SoundCloud. Danach der Player in voller Breite der Karte. */
+.sc-player {
+    margin-top: 14px;
+}
+
+.sc-play {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px 8px 8px;
+
+    border: 1.5px solid var(--border-field);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: background 0.2s;
+
+    cursor: pointer;
+}
+
+.sc-play:hover {
+    background: var(--bg-elevated);
+}
+
+.sc-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+    background: var(--brand);
+    color: var(--text-on-strong);
+    font-size: 12px;
+}
+
+.sc-note {
+    margin-top: 8px;
+
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.sc-note a {
+    color: inherit;
+}
+
+.sc-frame {
+    display: block;
+    width: 100%;
+    height: 166px;
+
+    border: 0;
+    border-radius: var(--radius-md);
+}
+
 /* ---------- Abschnitte ---------- */
 .section {
     max-width: calc(var(--max) + 2 * var(--gutter));
